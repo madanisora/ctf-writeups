@@ -1,10 +1,10 @@
-# Independent practice write-ups
+# Independent Practice Write-ups
 
 Simpan full write-up untuk challenge self-paced, crackme, wargame, dan authorized training lab di sini.
 
-## Folder convention
+## Struktur
 
-Gunakan **satu folder per platform/source** dan **satu file Markdown per challenge**. Buat folder ketika ada write-up pertama yang memang boleh dipublikasikan; jangan membuat banyak folder kosong hanya untuk mengisi daftar platform.
+Gunakan satu folder per platform/source dan satu file Markdown per challenge yang selesai.
 
 ```text
 practice/
@@ -17,8 +17,15 @@ practice/
     └── <challenge-name>.md
 ```
 
-Write-up harus mengikuti aturan sumber. Beberapa platform membatasi publikasi solusi atau materi challenge. Status izin diperiksa per challenge; jangan berasumsi semua konten dari satu platform memiliki aturan yang sama.
+Buat folder platform ketika write-up pertama yang boleh dipublikasikan sudah tersedia. Indeks platform bukan daftar challenge yang telah diselesaikan.
 
-Current examples: [XorGate](Crackmes.one/XorGate.md) and [muhemed crackme](Crackmes.one/muhemed-crackme.md), both from Crackmes.one.
+## Aturan
 
-Full write-up latihan mandiri hanya disimpan di sini. `ctf-track-record` hanya untuk catatan event resmi. `reverse-engineering-lab` boleh menyimpan eksperimen/kode pendukung yang berdiri sendiri, tetapi bukan salinan full write-up.
+- Ikuti ketentuan setiap platform dan challenge; aturan dapat berbeda antar challenge pada platform yang sama.
+- Simpan URL sumber resmi, tanggal pengerjaan, kategori, environment, tool/version, dan status izin publikasi.
+- Jangan redistribusikan challenge archive, binary, source, flag, screenshot, atau platform asset tanpa izin yang sesuai.
+- Jika izin full solution belum jelas, simpan write-up secara privat/lokal sampai statusnya jelas.
+
+Current entries: [`XorGate`](Crackmes.one/XorGate.md) dan [`muhemed crackme`](Crackmes.one/muhemed-crackme.md). Keduanya diklasifikasikan sebagai latihan mandiri Crackmes.one.
+
+Full write-up latihan mandiri hanya disimpan di sini. `ctf-track-record` bukan tempat untuk latihan. `reverse-engineering-lab` hanya menyimpan eksperimen pendukung yang orisinal dan berdiri sendiri, bukan salinan write-up.
