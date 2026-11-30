@@ -1,49 +1,31 @@
 # CTF Write-ups
 
-Kumpulan write-up teknis untuk challenge latihan dan kompetisi yang memang boleh dipublikasikan.
+Technical write-ups for practice challenges and official CTF competitions when publication is permitted.
 
-## Struktur
+## Contents
 
-```text
-practice/
-├── README.md
-├── PLATFORM-INDEX.md
-└── <platform>/<challenge>.md
+- `practice/` — write-ups for independent practice, crackmes, wargames, and authorized training labs.
+- `competitions/` — write-ups for official CTF challenges after the event, when publication is allowed.
 
-competitions/
-└── YYYY/
-    └── <event-slug>/
-        ├── PUBLICATION-CHECK.md
-        └── <category>/<challenge>.md
-```
+## Existing write-ups
 
-## Write-up yang tersedia
+- [XorGate](practice/Crackmes.one/XorGate.md) — independent Crackmes.one practice.
+- [muhemed crackme](practice/Crackmes.one/muhemed-crackme.md) — independent Crackmes.one practice.
 
-- [XorGate](practice/Crackmes.one/XorGate.md) — latihan mandiri Crackmes.one.
-- [muhemed crackme](practice/Crackmes.one/muhemed-crackme.md) — latihan mandiri Crackmes.one.
+These entries document practice activities. They are not competition results or claims of real-world vulnerability discovery.
 
-Keduanya merupakan catatan latihan, bukan bukti partisipasi kompetisi atau klaim penemuan vulnerability dunia nyata. Periksa kembali aturan platform sebelum memublikasikan solusi lengkap.
+## Write-up standard
 
-## Standar write-up
+- Identify the official challenge source and activity type.
+- Record the environment, relevant artifact identity, tool versions, and commands when available.
+- Explain observations, analysis, solution steps, and validation evidence.
+- Separate confirmed facts from hypotheses and unverified conclusions.
+- State limitations. A solved challenge or a crash is not automatically a security vulnerability.
 
-- Cantumkan sumber challenge, target/version atau hash bila relevan, environment, versi tools, dan perintah penting.
-- Jelaskan observasi, langkah analisis, solusi, validasi, dan cara reproduksi.
-- Pisahkan fakta, hipotesis, interpretasi, dan kesimpulan.
-- Nyatakan limitasi dan bagian yang belum diverifikasi.
-- Jangan menyebut challenge selesai atau crash sebagai vulnerability, exploitability, CVE, atau penemuan baru tanpa bukti yang sesuai.
+## Publication
 
-## Pemeriksaan publikasi
+Check the platform or event rules before publishing. Record the policy source, date checked, permitted materials, and publication decision in the `Publication permission` section of each write-up. If permission is unclear, keep the full solution private. Do not redistribute binaries, source code, flags, screenshots, or other third-party materials without permission.
 
-Sebelum push publik:
+## License
 
-1. Periksa aturan resmi challenge atau event.
-2. Pastikan solusi lengkap boleh dipublikasikan dan embargo telah berakhir.
-3. Periksa izin untuk source, binary, flag, input, screenshot, logo, dan materi penyelenggara.
-4. Dapatkan approval bila diwajibkan.
-5. Jika izin tidak jelas atau publikasi dilarang, jangan unggah solusi lengkap.
-
-Menyensor flag atau menemukan file di internet tidak otomatis memberi izin untuk memublikasikan solusi maupun mendistribusikan ulang materi pihak ketiga.
-
-## Lisensi
-
-`LICENSE` menggunakan CC BY 4.0 untuk tulisan dan dokumentasi orisinal yang memang dimiliki serta boleh dilisensikan. Lisensi ini tidak otomatis mencakup challenge binary/source, flag, screenshot, logo, dataset, atau materi pihak ketiga. Ikuti lisensi dan ketentuan masing-masing pemilik.
+`LICENSE` applies only to original writing and documentation that this repository owner has the right to license. It does not automatically cover challenge files, binaries, source code, flags, screenshots, logos, or other third-party materials.
