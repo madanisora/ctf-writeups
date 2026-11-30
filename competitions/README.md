@@ -1,34 +1,31 @@
-# Post-event Competition Write-ups
+# Official CTF Competition Write-ups
 
-Direktori ini khusus untuk **full write-up challenge dari kompetisi resmi** yang telah selesai dan memang diizinkan untuk dipublikasikan.
+Store full challenge write-ups from official CTF competitions here only when the event rules permit publication.
 
-## Publication gate
+## Before publishing
 
-Sebelum membuat atau membuka file write-up ke publik:
+- Confirm that the event has ended.
+- Check the official publication window and embargo.
+- Verify whether full solutions, flags, source code, binaries, screenshots, and event materials may be shared.
+- Obtain organizer approval when required.
+- Record the policy source, date checked, restrictions, and publication decision in the `Publication permission` section of each write-up.
+- If permission is unclear or publication is prohibited, keep the full solution private.
 
-1. Event telah berakhir.
-2. Embargo atau publication window telah lewat.
-3. Aturan resmi mengizinkan publikasi solusi lengkap.
-4. Ketentuan tentang flag, source code, binary, screenshot, write-up, dan aset penyelenggara telah diperiksa.
-5. Approval penyelenggara telah diperoleh bila diwajibkan.
-6. Hanya materi yang boleh dibagikan yang dimasukkan ke Git.
+A separate publication-check template or `PUBLICATION-CHECK.md` file is not required. Use the publication section inside the write-up itself.
 
-Gunakan checklist publikasi yang disediakan terpisah. Setelah diisi, simpan salinannya sebagai `PUBLICATION-CHECK.md` dalam folder event. Template/checklist kosong tidak disimpan di repository.
-
-## Struktur
+## Structure
 
 ```text
 competitions/
 ├── README.md
 └── YYYY/
     └── <event-slug>/
-        ├── PUBLICATION-CHECK.md
         └── <category>/
             └── <challenge-name>.md
 ```
 
-Buat folder event setelah status publikasi jelas. Gunakan satu write-up kanonis per challenge. Jangan menyalin scoreboard, sertifikat, atau full event record dari `ctf-track-record`.
+Create an event folder only when there is a write-up that is allowed to be published. Keep one canonical write-up per challenge.
 
-## Hubungan dengan `ctf-track-record`
+## Competition records
 
-`ctf-track-record` mencatat bahwa event benar-benar diikuti dan fakta hasilnya. Folder ini hanya menyimpan pembahasan challenge yang publikasinya diizinkan. Jika event tidak diikuti oleh pemilik repository atau tidak relevan sebagai rekam partisipasi pribadi, jangan membuat klaim partisipasi; ikuti aturan sumber untuk setiap pembahasan.
+Use `ctf-track-record` for factual records of event participation and results. Do not duplicate scoreboards, certificates, or full event records here. Do not claim participation in an event unless it was actually attended.
