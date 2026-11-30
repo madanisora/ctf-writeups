@@ -1,20 +1,21 @@
-# Post-event competition write-ups
+# Post-event Competition Write-ups
 
-Folder ini khusus untuk **full challenge write-ups dari kompetisi resmi** yang boleh dipublikasikan setelah event.
+Direktori ini khusus untuk **full write-up challenge dari kompetisi resmi** yang telah selesai dan memang diizinkan untuk dipublikasikan.
 
 ## Publication gate
 
-Sebelum membuat file publik:
+Sebelum membuat atau membuka file write-up ke publik:
 
-1. Event sudah resmi berakhir.
-2. Embargo atau publication window sudah berakhir.
-3. Aturan resmi mengizinkan publikasi solusi lengkap (bukan hanya flag disensor).
-4. Aturan flag, source code, binary, screenshot, dan materi penyelenggara sudah diperiksa.
-5. Jika perlu review/approval penyelenggara, approval sudah diterima.
+1. Event telah berakhir.
+2. Embargo atau publication window telah lewat.
+3. Aturan resmi mengizinkan publikasi solusi lengkap.
+4. Ketentuan tentang flag, source code, binary, screenshot, write-up, dan aset penyelenggara telah diperiksa.
+5. Approval penyelenggara telah diperoleh bila diwajibkan.
+6. Hanya materi yang boleh dibagikan yang dimasukkan ke Git.
 
-Simpan pemeriksaan tersebut di `PUBLICATION-CHECK.md` dalam folder event. Gunakan [`templates/TEMPLATE-PUBLICATION-CHECK.md`](../templates/TEMPLATE-PUBLICATION-CHECK.md).
+Gunakan checklist publikasi yang disediakan terpisah. Setelah diisi, simpan salinannya sebagai `PUBLICATION-CHECK.md` dalam folder event. Template/checklist kosong tidak disimpan di repository.
 
-## Folder convention
+## Struktur
 
 ```text
 competitions/
@@ -23,10 +24,11 @@ competitions/
     └── <event-slug>/
         ├── PUBLICATION-CHECK.md
         └── <category>/
-            ├── <challenge-one>.md
-            └── <challenge-two>.md
+            └── <challenge-name>.md
 ```
 
-Buat folder event hanya setelah izin publikasi dinyatakan jelas. Jangan masukkan solusi saat event berlangsung, solusi yang dilarang, atau materi pihak ketiga yang tidak boleh didistribusikan. Redaksi flag tidak otomatis mengizinkan publikasi full solution.
+Buat folder event setelah status publikasi jelas. Gunakan satu write-up kanonis per challenge. Jangan menyalin scoreboard, sertifikat, atau full event record dari `ctf-track-record`.
 
-`ctf-track-record` menyimpan catatan bahwa event benar-benar diikuti dan hasil terverifikasi. Repository ini menyimpan pembahasan challenge yang publikasinya diizinkan. Jangan menyalin scoreboard, sertifikat, atau full event record ke setiap write-up.
+## Hubungan dengan `ctf-track-record`
+
+`ctf-track-record` mencatat bahwa event benar-benar diikuti dan fakta hasilnya. Folder ini hanya menyimpan pembahasan challenge yang publikasinya diizinkan. Jika event tidak diikuti oleh pemilik repository atau tidak relevan sebagai rekam partisipasi pribadi, jangan membuat klaim partisipasi; ikuti aturan sumber untuk setiap pembahasan.
