@@ -1,15 +1,14 @@
 # Independent Practice Write-ups
 
-Simpan full write-up untuk challenge self-paced, crackme, wargame, dan authorized training lab di sini.
+Store write-ups for self-paced challenges, crackmes, wargames, and authorized training labs here.
 
-## Struktur
+## Structure
 
-Gunakan satu folder per platform/source dan satu file Markdown per challenge yang selesai.
+Use one folder per platform or source and one Markdown file per challenge.
 
 ```text
 practice/
 ├── README.md
-├── PLATFORM-INDEX.md
 ├── Crackmes.one/
 │   ├── XorGate.md
 │   └── muhemed-crackme.md
@@ -17,15 +16,16 @@ practice/
     └── <challenge-name>.md
 ```
 
-Buat folder platform ketika write-up pertama yang boleh dipublikasikan sudah tersedia. Indeks platform bukan daftar challenge yang telah diselesaikan.
+## Rules
 
-## Aturan
+- Follow the rules for the specific challenge; requirements may differ even within one platform.
+- Record the official source URL, activity date, category, environment, tools, and publication status when available.
+- Do not redistribute challenge archives, binaries, source code, flags, screenshots, or platform assets without permission.
+- Keep a full solution private when external publication permission is unclear.
 
-- Ikuti ketentuan setiap platform dan challenge; aturan dapat berbeda antar challenge pada platform yang sama.
-- Simpan URL sumber resmi, tanggal pengerjaan, kategori, environment, tool/version, dan status izin publikasi.
-- Jangan redistribusikan challenge archive, binary, source, flag, screenshot, atau platform asset tanpa izin yang sesuai.
-- Jika izin full solution belum jelas, simpan write-up secara privat/lokal sampai statusnya jelas.
+## Current entries
 
-Current entries: [`XorGate`](Crackmes.one/XorGate.md) dan [`muhemed crackme`](Crackmes.one/muhemed-crackme.md). Keduanya diklasifikasikan sebagai latihan mandiri Crackmes.one.
+- [XorGate](Crackmes.one/XorGate.md)
+- [muhemed crackme](Crackmes.one/muhemed-crackme.md)
 
-Full write-up latihan mandiri hanya disimpan di sini. `ctf-track-record` bukan tempat untuk latihan. `reverse-engineering-lab` hanya menyimpan eksperimen pendukung yang orisinal dan berdiri sendiri, bukan salinan write-up.
+Both entries are classified as independent Crackmes.one practice. This directory contains challenge write-ups; original standalone experiments and reusable technical artifacts belong in the appropriate location in `reverse-engineering-lab` rather than being duplicated here.
