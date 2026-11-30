@@ -2,15 +2,16 @@
 
 | Field | Value |
 |---|---|
-| Source | [Crackmes.one](https://crackmes.one/crackme/6a7b401905a9e80a90724367) |
-| Activity | Latihan reverse engineering mandiri; bukan kompetisi CTF |
-| Format | Linux ELF (as recorded in the lab notes) |
-| Difficulty | 1.0 / 6.0 (as listed in the original note; may change on the source platform) |
-| Primary tool | `file`, `rabin2`, `radare2` |
+| **Source** | [Crackmes.one — muhemed crackme](https://crackmes.one/crackme/6a7b401905a9e80a90724367) |
+| **Activity** | Latihan reverse engineering mandiri; bukan kompetisi resmi |
+| **Format recorded** | Linux ELF |
+| **Difficulty recorded in original note** | 1.0 / 6.0; platform value may change |
+| **Tools recorded** | `file`, `rabin2`, `radare2` |
+| **Publication status** | Periksa ulang aturan Crackmes.one sebelum memublikasikan solusi lengkap |
 
-## Goal
+## Objective
 
-Determine how the program validates its password without assuming that a printable password string must be present in the ELF string table.
+Menentukan bagaimana program memvalidasi password tanpa mengasumsikan bahwa password yang dapat dibaca pasti muncul sebagai string biasa di string table ELF.
 
 ## Initial inspection
 
@@ -20,7 +21,7 @@ rabin2 -z crackme
 r2 -q -e scr.color=0 crackme
 ```
 
-In the recorded run, `rabin2 -z` did not reveal the password as a normal string. That is a useful negative observation, not proof that the value is encrypted.
+Pada run yang dicatat, `rabin2 -z` tidak menampilkan password sebagai string biasa. Itu adalah observasi awal, bukan bukti bahwa password dienkripsi.
 
 ## Static-analysis path
 
@@ -30,25 +31,42 @@ afl
 pdf @ dbg.main
 ```
 
-The existing analysis notes report that the program constructs the candidate password from three 64-bit values written on the stack and compares the result with the user input through `strcmp`. The recorded candidate is:
+Catatan analisis yang diwariskan ke snapshot ini menyebut bahwa program membangun kandidat password dari tiga nilai 64-bit yang ditulis ke stack, lalu membandingkannya dengan input menggunakan `strcmp`.
+
+Kandidat password yang tercatat dalam catatan asli:
 
 ```text
 wvohXN8X7C14jrq1F*!j
 ```
 
-This points to data hiding / constant reconstruction rather than evidence of cryptographic encryption. The password is shown here because it is part of the author's learning note; follow Crackmes.one rules before publishing solutions to any other challenge.
+Rekonstruksi ini lebih tepat disebut pembentukan string dari konstanta stack/data hiding daripada bukti adanya enkripsi kriptografis.
 
 ## Verification status and limitations
 
-The notes inherited into this pack do not include a full instruction-by-instruction transcript or a current binary hash. Before describing this analysis as fully reproducible, rerun the source binary, record its SHA-256, preserve the exact relevant disassembly (without unrelated output), and verify the input/output in a disposable VM. Do not infer a new vulnerability or general weakness from this crackme alone.
+Snapshot sumber tidak menyertakan transcript instruksi lengkap, offset yang cukup untuk mengulang analisis secara mandiri, SHA-256 binary, versi tool, atau transcript input/output yang lengkap. Karena itu, catatan ini **belum** memenuhi standar reproduksi penuh.
+
+Untuk memperkuatnya pada sesi analisis berikutnya:
+
+1. Ambil binary dari sumber resmi dan catat SHA-256-nya.
+2. Catat OS, arsitektur, versi `radare2`/`rabin2`, dan command yang tepat.
+3. Simpan hanya potongan disassembly relevan beserta alamat/offset.
+4. Tunjukkan urutan byte dari immediate value ke string yang direkonstruksi.
+5. Uji hasil pada disposable VM dan catat input/output yang relevan.
+6. Periksa aturan publikasi platform sebelum mempertahankan solusi di repository publik.
+
+Jangan menyimpulkan adanya vulnerability atau kelemahan umum dari crackme ini saja.
 
 ## Lessons
 
-- Use `file` and section/string inspection to build initial hypotheses, not conclusions.
-- Follow data flow from input to comparison in the disassembly.
-- Stack constants can encode human-readable strings due to byte order; reconstruct bytes carefully.
-- Record tool versions, offsets, and verification output so another person can repeat the result.
+- Gunakan `file` dan pemeriksaan section/string untuk membangun hipotesis awal, bukan kesimpulan final.
+- Ikuti data flow dari input sampai perbandingan.
+- Konstanta stack dapat merepresentasikan string karena urutan byte/little-endian; rekonstruksi byte secara eksplisit.
+- Catat tool versions, offsets, exact commands, hash, dan hasil verifikasi agar orang lain dapat mengulang analisis.
 
-## Related repository structure
+## Canonical location
 
-This is the single canonical write-up for this challenge. `reverse-engineering-lab` contains a short pointer to this file rather than a second full copy.
+File ini adalah write-up kanonis untuk challenge ini. `reverse-engineering-lab` hanya menyimpan pointer dan artefak reproduksi tambahan yang orisinal; bukan salinan full write-up.
+
+## Publication reminder
+
+Aturan publikasi terbaru tidak disertakan dalam snapshot ZIP. Jika izin publikasi solusi lengkap tidak jelas atau tidak diberikan, simpan pembahasan ini secara privat/lokal dan jangan push ke repository publik.
