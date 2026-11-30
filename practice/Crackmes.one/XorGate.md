@@ -1,134 +1,112 @@
-# XorGate Crackme
+# XorGate Crackme — Username-Dependent Password Derivation
 
-| | |
+| Field | Value |
 |---|---|
-| **Source** | [crackmes.one](https://crackmes.one/crackme/6a768ab608712c1a17cbacdd) |
-| **Difficulty** | 1.4 / 6.0 |
-| **Platform** | Linux (ELF) |
-| **Activity type** | Latihan mandiri, bukan kompetisi CTF |
+| **Source** | [Crackmes.one — XorGate](https://crackmes.one/crackme/6a768ab608712c1a17cbacdd) |
+| **Difficulty recorded in source notes** | 1.4 / 6.0 |
+| **Platform / format** | Linux ELF |
+| **Activity type** | Latihan mandiri; bukan kompetisi resmi |
+| **Primary tools recorded** | `file`, `rabin2`, `radare2` |
+| **Publication status** | Periksa ulang aturan Crackmes.one sebelum memublikasikan solusi lengkap atau flag |
 
-## Steps
+## Objective
+
+Memahami bagaimana program membentuk password yang diharapkan dari username yang dimasukkan. Password bukan satu konstanta tetap; nilainya dihitung dari input pengguna.
+
+## Recorded initial inspection
 
 ```bash
 file XorGate
-rabin2 -z XorGate      # flag string IS visible plain, but only gets printed
-                        # AFTER validation passes -> not the actual challenge
+rabin2 -z XorGate
 r2 -A XorGate
-afl                     # only main found, no separate check()/xor() function
+afl
 pdf @ main
 ```
 
+Catatan analisis awal menyebut bahwa string flag terlihat di binary tetapi baru dicetak setelah validasi berhasil. Karena itu, menemukan string tersebut saja bukan penyelesaian proses validasi.
+
 ## Analysis
 
-Unlike the muhemed crackme (a fixed password hidden as hex on the stack), the
-password here is **not constant** — it is derived from the username the user
-types in. The challenge is to reverse the derivation formula, not to find a
-single hardcoded string.
+Program meminta dua input, `Username` dan `Password`, lalu membentuk password yang diharapkan melalui tiga tahap.
 
-The program reads two inputs, `Username` and `Password`, then builds an
-**expected password** in three steps:
+1. Setiap byte username di-XOR dengan kunci satu byte `0x23`.
+2. Hasil XOR setiap byte dikonversi menjadi dua digit hexadecimal lowercase menggunakan format seperti `%02x`.
+3. String konstan `@password` ditambahkan pada hasil hex tersebut.
 
-1. **XOR each byte of the username** with a single-byte key `0x23`, found in
-   the disassembly as:
-   ```asm
-   mov byte [var_456h], 0x23   ; key = 0x23
-   ...
-   movzx eax, byte [rax]       ; username[i]
-   xor al, byte [var_456h]     ; username[i] ^ 0x23
-   ```
-2. **Hex-encode each XOR result** as a 2-digit lowercase hex string via
-   `snprintf(..., "%02x", ...)`. E.g. a XOR result of `0x6b` becomes the text
-   `"6b"` (two ASCII characters), not the raw byte `0x6b`.
-3. **Append the constant string `"@password"`** to the end. This string is
-   stored on the stack the same way the muhemed crackme stored its password
-   — as a little-endian hex literal loaded via `movabs`:
-   ```asm
-   movabs rax, 0x726f777373617040   ; little-endian -> "@passwor"
-   mov word [var_412h], 0x64        ; + "d"
-   ```
+Representasi ringkas dari formula yang tercatat:
 
-The resulting string is then compared against the user's password input —
-first by length, then byte-by-byte — before granting access.
-
-```
+```text
 expected_password = hex_lowercase(byte(c) XOR 0x23 for each c in username) + "@password"
 ```
 
-### A note on the disassembly
+Potongan disassembly yang dicatat dalam analisis:
 
-The binary reuses a single large stack buffer for two different roles: bytes
-`0–255` hold the user's password input, and bytes `256+` hold the
-program-computed expected password. r2 assigns these two regions different
-local variable names (`var_310h`, `size`, ...) even though they are the same
-physical array offset by 256 bytes. This is a good reminder not to trust
-auto-generated variable names — always check actual addresses/offsets, since
-a binary can deliberately reuse memory to make analysis harder.
-
-## Example
-
-Username: `Hi`
-
-| char | byte (hex) | XOR 0x23 | hex-encoded |
-|------|-----------|----------|-------------|
-| `H`  | `0x48`    | `0x6b`   | `6b`        |
-| `i`  | `0x69`    | `0x4a`   | `4a`        |
-
-Expected password: `6b4a` + `@password` = **`6b4a@password`**
-
-```
-$ ./XorGate
-Welcome to SoulReaper Crackme
-Username: Hi
-Password: 6b4a@password
-
-[+] Access granted!
-[+] FLAG{SoulReaper_XOR_Crackme}
+```asm
+mov byte [var_456h], 0x23   ; key = 0x23
+...
+movzx eax, byte [rax]       ; username[i]
+xor al, byte [var_456h]     ; username[i] XOR 0x23
 ```
 
-## Verification
+String suffix dicatat dibangun dari immediate value little-endian:
 
-The derived formula was cross-checked through two independent paths:
+```asm
+movabs rax, 0x726f777373617040   ; little-endian bytes -> "@passwor"
+mov word [var_412h], 0x64        ; final "d" plus terminator/storage context
+```
 
-1. **Native binary** (WSL2, Linux ELF) — ran `./XorGate` directly with
-   `Username: Hi` / `Password: 6b4a@password` -> `Access granted!`
-2. **Reconstructed C source** (credit: `#rvze`, see Credits below) —
-   recompiled with `gcc test.c -o test` on Windows, same input/output ->
-   confirms the disassembly-derived formula matches the original source
-   logic exactly.
+Password hasil perhitungan dibandingkan dengan input pengguna, dimulai dengan pemeriksaan panjang dan dilanjutkan perbandingan byte.
+
+## Stack-buffer observation
+
+Catatan sebelumnya menunjukkan program menggunakan satu buffer stack berukuran besar untuk dua rentang data: bagian awal menyimpan password yang dimasukkan, sementara bagian setelah offset tertentu dipakai untuk expected password. Nama variabel yang ditampilkan decompiler/disassembler tidak selalu mewakili objek logis terpisah. Periksa alamat dan offset aktual sebelum menyimpulkan bahwa dua nama variabel menunjuk ke dua buffer yang berbeda.
+
+## Worked example from the recorded run
+
+Untuk username `Hi`:
+
+| Character | Input byte | XOR `0x23` | Two-digit hex |
+|---|---:|---:|---|
+| `H` | `0x48` | `0x6b` | `6b` |
+| `i` | `0x69` | `0x4a` | `4a` |
+
+Expected password dari formula tersebut adalah:
+
+```text
+6b4a@password
+```
+
+Catatan run sebelumnya melaporkan input ini menghasilkan `Access granted!` pada binary native dan pada C reconstruction yang digunakan untuk cross-check. Hash binary, versi tool, exact build command reconstruction, dan transcript lengkap tidak tersedia dalam ZIP sumber; karena itu detail tersebut tidak diklaim di sini.
+
+## Verification notes and limitations
+
+Dua jalur verifikasi yang dicatat dalam sumber:
+
+1. **Native binary pada WSL2/Linux ELF:** menjalankan program dengan username `Hi` dan password hasil formula; output tercatat `Access granted!`.
+2. **Reconstructed C source:** hasil formula dibandingkan dengan rekonstruksi komunitas oleh `#rvze` yang digunakan sebagai cross-check, bukan sebagai sumber analisis disassembly utama.
+
+Untuk membuat eksperimen sepenuhnya reproducible, lengkapi pada pengujian berikutnya: SHA-256 binary, distro/kernel, versi `radare2`/`rabin2`, exact command, input/output tersanitasi, dan versi/source reconstruction yang digunakan.
 
 ## Methodology note
 
-Instead of reading the full `pdf @ main` output line by line, targeted
-`grep` searches were used to jump straight to the relevant instructions:
+Catatan awal menggunakan pencarian terarah pada output disassembly. Perintah berikut dapat membantu inspeksi, tetapi hasilnya tetap harus dibaca dalam konteks control flow dan data flow:
 
-- `grep "xor"` -> filter out the `xor reg,reg` zeroing idiom (e.g.
-  `xor eax, eax`, used by compilers to set a register to 0 — not encryption)
-  from real data transformations like `xor al, [var]`
-- `grep "movabs"` -> locate hidden string constants loaded as little-endian
-  hex literals
-- `grep "cmp"` -> locate the length check and the byte-by-byte comparison
-  loop
-
-**Tip:** `r2` outputs ANSI color codes by default, which insert hidden
-characters *inside* colored words (e.g. between `xor` and `al`). This
-silently breaks `grep` matches like `"xor al"` even though the text looks
-correct on screen. Disable color before piping to grep:
 ```bash
-r2 -q -e scr.color=0 -c 'aaa; pdf @ main' XorGate | grep -n "xor"
+r2 -q -e scr.color=0 -c 'aaa; pdf @ main' XorGate | grep -n 'xor'
+r2 -q -e scr.color=0 -c 'aaa; pdf @ main' XorGate | grep -n 'movabs'
+r2 -q -e scr.color=0 -c 'aaa; pdf @ main' XorGate | grep -n 'cmp'
 ```
+
+Menonaktifkan ANSI color output membantu menghindari karakter escape yang dapat mengganggu pencarian teks pada pipe. Perhatikan pula idiom `xor reg, reg` yang sering dipakai untuk mengosongkan register dan bukan operasi XOR terhadap data input.
 
 ## Credits
 
-The derivation above was worked out independently from `radare2`
-disassembly. It was then cross-verified against a community C
-reconstruction of this crackme by **`#rvze`** (Telegram:
-[@internetrvze](https://t.me/internetrvze)), used solely for verification —
-not as the source of the original analysis.
+Catatan sumber menyebut rekonstruksi C oleh `#rvze` (Telegram: [@internetrvze](https://t.me/internetrvze)) digunakan untuk cross-verification. Atribusi ini dipertahankan sebagai konteks; pastikan izin dan kebutuhan atribusi sesuai sebelum menyertakan ulang materi pihak ketiga.
 
-## Category
+## Classification
 
-XOR-based dynamic password derivation (single-byte key `0x23`) + hex
-encoding. Unlike a fixed hardcoded password, the correct password is a
-function of user-controlled input: `f(username) = password`. Any valid
-username has a corresponding correct password that can be computed with the
-formula above.
+Latihan reverse engineering tentang transformasi password berbasis XOR satu byte (`0x23`) dan hex encoding. Hasil ini menjelaskan logika challenge tersebut; tidak dengan sendirinya membuktikan adanya kelemahan keamanan pada produk atau sistem dunia nyata.
+
+## Publication reminder
+
+Aturan publikasi terbaru tidak disertakan dalam snapshot ZIP. Pertahankan file ini di repository publik hanya setelah memastikan Crackmes.one mengizinkan publikasi solusi yang ditampilkan. Menghilangkan flag tidak otomatis berarti full solution boleh dipublikasikan.
